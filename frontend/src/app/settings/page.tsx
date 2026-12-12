@@ -66,7 +66,7 @@ export default function SettingsPage() {
   return (
     <div className="h-screen flex flex-col">
       {/* Fixed Header */}
-      <div className="appearance-canvas sticky top-0 z-10 border-b border-gray-200">
+      <div className="appearance-canvas sticky top-0 z-10 border-b border-gray-200 dark:border-border">
         <div className="max-w-6xl mx-auto px-8 py-6">
           <div className="flex items-center gap-4">
             <button
@@ -76,7 +76,7 @@ export default function SettingsPage() {
               <ArrowLeft className="w-5 h-5" />
               <span>返回</span>
             </button>
-            <h1 className="text-3xl font-bold">设置</h1>
+            <h1 className="text-3xl font-bold dark:text-white">设置</h1>
           </div>
         </div>
       </div>
@@ -86,7 +86,7 @@ export default function SettingsPage() {
         <div className="max-w-6xl mx-auto p-8 pt-6">
           {/* Tabs */}
           <Tabs value={activeTab} onValueChange={setActiveTab}>
-            <TabsList className="bg-transparent relative rounded-none border-b border-gray-200 p-0 h-auto">
+            <TabsList className="bg-transparent relative rounded-none border-b border-gray-200 p-0 h-auto dark:border-border">
               {TABS.map((tab, index) => {
                 const Icon = tab.icon;
                 return (
@@ -94,7 +94,7 @@ export default function SettingsPage() {
                     key={tab.value}
                     value={tab.value}
                     ref={el => { tabRefs.current[index] = el }}
-                    className="flex items-center gap-2 px-6 py-4 bg-transparent rounded-none border-0 data-[state=active]:bg-transparent data-[state=active]:text-blue-800 data-[state=active]:shadow-none text-gray-700 hover:text-gray-900 relative z-10"
+                    className="flex items-center gap-2 px-6 py-4 bg-transparent rounded-none border-0 data-[state=active]:bg-transparent data-[state=active]:text-blue-800 data-[state=active]:shadow-none text-gray-700 hover:text-gray-900 dark:text-muted-foreground dark:hover:text-white dark:data-[state=active]:text-white relative z-10"
                   >
                     <Icon className="w-4 h-4" />
                     {tab.label}
@@ -103,7 +103,7 @@ export default function SettingsPage() {
               })}
 
               <motion.div
-                className="absolute bottom-0 z-20 h-0.5 text-blue-800 bg-current"
+                className="absolute bottom-0 z-20 h-0.5 text-blue-800 bg-current dark:bg-primary"
                 layoutId="underline"
                 style={{ left: underlineStyle.left, width: underlineStyle.width }}
                 transition={{ type: 'spring', stiffness: 400, damping: 40 }}

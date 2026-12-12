@@ -38,6 +38,7 @@ test('appearance follows the system, respects manual mode, and restores the sele
     return act(() => { view = create(<AppearanceProvider><AppearanceSettings /></AppearanceProvider>); });
   };
   const choose = (mode: string) => act(() => view!.root.findByProps({ value: mode }).props.onChange());
+  const colorInput = () => view!.root.findByProps({ type: 'color' }).props.value;
   const system = (matches: boolean) => act(() => {
     media.matches = matches;
     media.dispatchEvent(new Event('change'));
@@ -49,7 +50,9 @@ test('appearance follows the system, respects manual mode, and restores the sele
     await mount();
     await system(true);
     expect(dark).toBe(true);
+    expect(colorInput()).toBe('#1f1f1f');
     await choose('light');
+    expect(colorInput()).toBe('#eef0f3');
     await system(false);
     await system(true);
     expect(dark).toBe(false);
@@ -68,8 +71,10 @@ test('appearance follows the system, respects manual mode, and restores the sele
     expect(properties.get('--appearance-tint')).toBe('#799cc0');
     await choose('system');
     expect(dark).toBe(true);
+    expect(colorInput()).toBe('#799cc0');
     await act(() => view!.root.findByProps({ 'aria-label': '默认' }).props.onClick());
     expect(properties.has('--appearance-tint')).toBe(false);
+    expect(colorInput()).toBe('#1f1f1f');
     expect(view!.root.findAllByProps({ type: 'file' })).toHaveLength(0);
   } finally {
     if (view) await act(() => view!.unmount());

@@ -91,7 +91,7 @@ export function SetupOverviewStep() {
         <div className="w-full max-w-xs space-y-4">
           <Button
             onClick={handleContinue}
-            className="w-full h-11 bg-gray-900 hover:bg-gray-800 text-white"
+            className="w-full h-11 bg-gray-900 hover:bg-gray-800 dark:bg-primary dark:hover:bg-blue-700 text-white"
           >
             开始设置
           </Button>

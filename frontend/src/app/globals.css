@@ -16,6 +16,97 @@ body, .appearance-canvas {
   background-color: hsl(var(--card) / .65);
 }
 
+/* Dark Modern keeps the navigation rail darker than the editor. Only the
+   workspace receives the user's tint, so tool and input colors stay stable. */
+html.dark body {
+  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  accent-color: hsl(var(--primary));
+}
+
+.dark .appearance-sidebar {
+  background-color: #181818;
+}
+
+.dark .appearance-sidebar [aria-current="page"] {
+  background-color: rgb(var(--palette-fill-blue-100));
+  color: #fff;
+  box-shadow: inset 2px 0 hsl(var(--ring));
+}
+
+.dark .appearance-sidebar [aria-current="page"] svg {
+  color: inherit;
+}
+
+.dark .text-destructive {
+  color: rgb(var(--palette-text-red-600));
+}
+
+.dark .appearance-reading-pane {
+  background-color: transparent;
+}
+
+.dark ::selection {
+  color: #fff;
+  background-color: #264f78;
+}
+
+.dark :is(input, textarea, select, [role="combobox"]).border {
+  background-color: hsl(var(--secondary));
+}
+
+.dark :is(input, textarea)::placeholder {
+  color: hsl(var(--muted-foreground));
+  opacity: 1;
+}
+
+.dark :is(input, textarea, select, [role="combobox"]).border:focus,
+.dark [data-slot="input-group"]:focus-within {
+  border-color: hsl(var(--ring));
+}
+
+.dark :is([role="menuitem"], [role="option"])[data-highlighted] {
+  background-color: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+
+/* BlockNote ships its own navy theme. Use the same editor and menu colors as
+   the surrounding transcript even when the editor stylesheet loads last. */
+html.dark .bn-shadcn.dark {
+  --background: inherit;
+  --foreground: inherit;
+  --popover: inherit;
+  --popover-foreground: inherit;
+  --primary: inherit;
+  --primary-foreground: inherit;
+  --secondary: inherit;
+  --secondary-foreground: inherit;
+  --accent: inherit;
+  --accent-foreground: inherit;
+  --muted: inherit;
+  --muted-foreground: inherit;
+  --border: inherit;
+  --input: inherit;
+  --ring: inherit;
+  --bn-colors-editor-text: hsl(var(--foreground));
+  --bn-colors-editor-background: transparent;
+  --bn-colors-menu-background: hsl(var(--popover));
+  --bn-colors-hovered-background: hsl(var(--accent));
+  --bn-colors-selected-background: rgb(var(--palette-fill-blue-100));
+  --bn-colors-border: hsl(var(--border));
+}
+
+.dark .bn-shadcn .bn-editor {
+  background-color: transparent;
+}
+
+.dark .bn-shadcn .bn-editor a {
+  color: rgb(var(--palette-text-blue-600));
+}
+
+.dark .appearance-settings input[type="color"] {
+  border-color: hsl(var(--input));
+}
+
 .appearance-swatch {
   display: grid;
   place-items: center;
@@ -138,29 +229,32 @@ body, .appearance-canvas {
     --chart-5: 27 87% 67%;
   }
 
-  .dark {
-    --appearance-base: #171a20;
-    --appearance-wash: rgba(23, 26, 32, .76);
+  html.dark {
+    --appearance-base: #1f1f1f;
+    /* A pure white tint still leaves the canvas at #3a3a3a. */
+    --appearance-wash: rgba(31, 31, 31, .88);
     color-scheme: dark;
-    --background: 220 16% 11%;
-    --foreground: 0 0% 98%;
-    --card: 222 13% 15%;
-    --card-foreground: 0 0% 98%;
-    --popover: 222 13% 15%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
+    --background: 0 0% 12.16%;
+    --foreground: 0 0% 80%;
+    --card: 0 0% 14.51%;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
+    --primary: 206 100% 41.57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 19.22%;
+    --secondary-foreground: var(--foreground);
+    --muted: 0 0% 16.86%;
+    --muted-foreground: 0 0% 66.67%;
+    --accent: 0 0% 20%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 64% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 16.86%;
+    --input: 0 0% 23.53%;
+    --ring: 207 72% 50%;
+    --scroll-thumb: #555;
+    --scroll-hover: #737373;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -203,18 +297,18 @@ body, .appearance-canvas {
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #d1d5db;
+    background: var(--scroll-thumb, #d1d5db);
     border-radius: 3px;
   }
 
   .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #9ca3af;
+    background: var(--scroll-hover, #9ca3af);
   }
 
   /* Firefox scrollbar */
   .custom-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: #d1d5db transparent;
+    scrollbar-color: var(--scroll-thumb, #d1d5db) transparent;
   }
 
   /* BlockNote Editor - Override fixed dimensions for responsive layout */

@@ -55,7 +55,7 @@ export function PermissionWarning({
     <div className="max-w-md mb-4 space-y-3">
       {/* Combined Permission Warning - Show when either permission is missing */}
       {(!hasMicrophone || !hasSystemAudio) && (
-        <Alert variant="destructive" className="border-amber-400 bg-amber-50">
+        <Alert variant="destructive" className="border-amber-400 bg-amber-50 dark:border-amber-400 dark:[&>svg]:text-amber-600">
           <AlertTriangle className="h-5 w-5 text-amber-600" />
           <AlertTitle className="text-amber-900 font-semibold">
             <div className="flex items-center gap-2">
