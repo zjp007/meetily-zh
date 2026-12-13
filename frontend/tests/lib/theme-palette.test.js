@@ -87,6 +87,10 @@ test('settings and transcript text stay legible at both custom tint extremes', a
     if (selector === '.dark') {
       expect(canvas).toEqual([58, 58, 58]);
       expect(contrast(canvas, rgb('text-gray-500'))).toBeGreaterThanOrEqual(4.5);
+      // The settings underline uses currentColor on the tinted canvas.
+      expect(contrast(canvas, rgb('text-blue-600'))).toBeGreaterThanOrEqual(4.5);
+      // Highlighted template checks inherit the white menu foreground.
+      expect(contrast(primary, [255, 255, 255])).toBeGreaterThanOrEqual(4.5);
     }
     for (const role of ['text-gray-700', 'text-gray-800', 'text-blue-800']) {
       expect(contrast(canvas, rgb(role))).toBeGreaterThanOrEqual(4.5);
