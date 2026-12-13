@@ -179,11 +179,11 @@ export function SummaryGeneratorButtonGroup({
                 key={template.id}
                 onClick={() => onTemplateSelect(template.id, template.name)}
                 title={template.description}
-                className="flex items-center justify-between gap-2"
+                className="group/template flex items-center justify-between gap-2"
               >
                 <span>{template.name}</span>
                 {selectedTemplate === template.id && (
-                  <Check className="h-4 w-4 text-green-600" />
+                  <Check className="h-4 w-4 text-green-600 dark:group-data-[highlighted]/template:text-inherit" />
                 )}
               </DropdownMenuItem>
             ))}
