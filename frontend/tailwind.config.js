@@ -13,7 +13,12 @@ module.exports = {
       ...themeColors,
   		fontFamily: {
   			sans: [
-  				'var(--font-source-sans-3)'
+  				'var(--font-source-sans-3)',
+  				'"Segoe UI"',
+  				'"Microsoft YaHei UI"',
+  				'"PingFang SC"',
+  				'system-ui',
+  				'sans-serif'
   			]
   		},
   		colors: {

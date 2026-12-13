@@ -19,7 +19,6 @@ body, .appearance-canvas {
 /* Dark Modern keeps the navigation rail darker than the editor. Only the
    workspace receives the user's tint, so tool and input colors stay stable. */
 html.dark body {
-  font-family: "Segoe UI", "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
   accent-color: hsl(var(--primary));
 }
 
